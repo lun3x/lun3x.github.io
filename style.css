@@ -8,7 +8,7 @@ body:has(#s-butter:checked){--bg:#ffe45c;--fg:#0c0c0c;--ul:#1a2fd0;--nm:#1a2fd0;
 a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--ul);text-decoration-thickness:.06em;text-underline-offset:.14em}
 a:hover{color:var(--hc);text-decoration-thickness:.1em}
 a:focus-visible{outline:3px solid var(--ul);outline-offset:4px;border-radius:2px}
-sup{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:max(12px,.34em);font-weight:400;letter-spacing:0;color:var(--nm);vertical-align:text-top;position:relative;top:.35em;margin-left:.15em}
+sup{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:max(16px,.48em);font-weight:400;letter-spacing:0;color:var(--nm);vertical-align:text-top;position:relative;top:.18em;margin-left:.15em}
 .note{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--fg) 30%,var(--bg));text-decoration:none}
 .note span:first-child{color:var(--nm);flex:none;width:1.2em}
 .note span:last-child{min-width:0;overflow-wrap:anywhere}
