@@ -1,28 +1,23 @@
-body {
-    max-width: 650px;
-    margin: 40px auto;
-    padding: 0 10px;
-    font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-    color: #444
-}
-
-h1,
-h2,
-h3 {
-    line-height: 1.2
-}
-
-@media (prefers-color-scheme: dark) {
-    body {
-        color: #c9d1d9;
-        background: #0d1117
-    }
-
-    a:link {
-        color: #58a6ff
-    }
-
-    a:visited {
-        color: #8e96f0
-    }
-}
+body{margin:0;--bg:#1a2fd0;--fg:#ffffff;--ul:#ffe45c;--nm:#ffe45c;--hc:#ffe45c;background:var(--bg)}
+body:has(#s-paper:checked){--bg:#fcfcfb;--fg:#0c0c0c;--ul:#4d7a00;--nm:#4d7a00;--hc:#4d7a00}
+body:has(#s-ink:checked){--bg:#0c0c0c;--fg:#f4f4f0;--ul:#c8ff3e;--nm:#c8ff3e;--hc:#c8ff3e}
+body:has(#s-forest:checked){--bg:#0f3d2e;--fg:#ffffff;--ul:#ffb3c7;--nm:#ffb3c7;--hc:#ffb3c7}
+body:has(#s-tomato:checked){--bg:#ff5a36;--fg:#0c0c0c;--ul:#ffffff;--nm:#0c0c0c;--hc:#0c0c0c}
+body:has(#s-butter:checked){--bg:#ffe45c;--fg:#0c0c0c;--ul:#1a2fd0;--nm:#1a2fd0;--hc:#1a2fd0}
+::selection{background:var(--ul);color:var(--bg)}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--ul);text-decoration-thickness:.06em;text-underline-offset:.14em}
+a:hover{color:var(--hc);text-decoration-thickness:.1em}
+a:focus-visible{outline:3px solid var(--ul);outline-offset:4px;border-radius:2px}
+sup{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:max(12px,.34em);font-weight:400;letter-spacing:0;color:var(--nm);vertical-align:text-top;position:relative;top:.35em;margin-left:.15em}
+.note{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--fg) 30%,var(--bg));text-decoration:none}
+.note span:first-child{color:var(--nm);flex:none;width:1.2em}
+.note span:last-child{min-width:0;overflow-wrap:anywhere}
+.note:is(:hover,:focus-visible) span:last-child,body:has(#l1:is(:hover,:focus-visible)) #n1 span:last-child,body:has(#l2:is(:hover,:focus-visible)) #n2 span:last-child,body:has(#l3:is(:hover,:focus-visible)) #n3 span:last-child,body:has(#l4:is(:hover,:focus-visible)) #n4 span:last-child,body:has(#l5:is(:hover,:focus-visible)) #n5 span:last-child,body:has(#l6:is(:hover,:focus-visible)) #n6 span:last-child,body:has(#l7:is(:hover,:focus-visible)) #n7 span:last-child,body:has(#l8:is(:hover,:focus-visible)) #n8 span:last-child,body:has(#l9:is(:hover,:focus-visible)) #n9 span:last-child,body:has(#l10:is(:hover,:focus-visible)) #n10 span:last-child{color:var(--hc);text-decoration:underline;text-decoration-color:var(--ul);text-decoration-thickness:2px;text-underline-offset:4px}
+body:has(#n1:is(:hover,:focus-visible)) #l1,body:has(#n2:is(:hover,:focus-visible)) #l2,body:has(#n3:is(:hover,:focus-visible)) #l3,body:has(#n4:is(:hover,:focus-visible)) #l4,body:has(#n5:is(:hover,:focus-visible)) #l5,body:has(#n6:is(:hover,:focus-visible)) #l6,body:has(#n7:is(:hover,:focus-visible)) #l7,body:has(#n8:is(:hover,:focus-visible)) #l8,body:has(#n9:is(:hover,:focus-visible)) #l9,body:has(#n10:is(:hover,:focus-visible)) #l10{color:var(--hc);text-decoration-thickness:.1em}
+.pick{border:0;padding:0;margin:0 -11px;min-width:0;display:flex}
+.pick legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sw{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--fg);box-sizing:border-box}
+.sw:has(:checked) .dot,.pick:not(:has(:checked)) .sw:first-of-type .dot{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
+.sw:has(:focus-visible) .dot{outline:3px solid var(--fg);outline-offset:6px}
