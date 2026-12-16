@@ -8,7 +8,7 @@ body:has(#s-butter:checked){--bg:#ffe45c;--fg:#0c0c0c;--ul:#1a2fd0;--nm:#1a2fd0;
 a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--ul);text-decoration-thickness:.06em;text-underline-offset:.14em}
 a:hover{color:var(--hc);text-decoration-thickness:.1em}
 a:focus-visible{outline:3px solid var(--ul);outline-offset:4px;border-radius:2px}
-sup{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:max(16px,.48em);font-weight:400;letter-spacing:0;color:var(--nm);vertical-align:text-top;position:relative;top:.18em;margin-left:.15em}
+sup{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:max(min(16px,.72em),.48em);font-weight:400;letter-spacing:0;color:var(--nm);vertical-align:text-top;position:relative;top:.18em;margin-left:.15em}
 .note{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--fg) 30%,var(--bg));text-decoration:none}
 .note span:first-child{color:var(--nm);flex:none;width:1.2em}
 .note span:last-child{min-width:0;overflow-wrap:anywhere}
@@ -21,3 +21,47 @@ body:has(#n1:is(:hover,:focus-visible)) #l1,body:has(#n2:is(:hover,:focus-visibl
 .dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--fg);box-sizing:border-box}
 .sw:has(:checked) .dot,.pick:not(:has(:checked)) .sw:first-of-type .dot{box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--fg)}
 .sw:has(:focus-visible) .dot{outline:3px solid var(--fg);outline-offset:6px}
+
+.page {
+    max-width: 1240px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 8px clamp(20px, 5vw, 64px) clamp(10px, 2vh, 24px);
+    font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+    color: var(--fg);
+    display: flex;
+    flex-direction: column;
+}
+.intro {
+    font-size: clamp(24px, 6.85vw, 58px);
+    line-height: 1.17;
+    letter-spacing: -0.022em;
+    font-weight: 500;
+    text-align: justify;
+}
+nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    column-gap: clamp(16px, 3vw, 40px);
+    margin-top: clamp(16px, 3vh, 36px);
+    font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace;
+}
+@media (max-width: 760px), (max-height: 680px) {
+    nav {
+        font-size: 0.875rem;
+        line-height: 1.3;
+        margin-top: 16px;
+    }
+    .note {
+        padding: 0;
+        align-items: center;
+        gap: 10px;
+        min-height: clamp(27px, 4.2svh, 43px);
+    }
+}
+@media (max-width: 350px) {
+    nav { font-size: 0.8125rem; }
+}
+@media (max-width: 374px) {
+    .page { padding-inline: 14px; }
+}
