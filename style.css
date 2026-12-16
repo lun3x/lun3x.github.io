@@ -48,12 +48,13 @@ header {
     max-width: 1240px;
     margin: 0 auto;
     box-sizing: border-box;
-    padding: 8px clamp(20px, 5vw, 64px) clamp(10px, 2vh, 24px);
+    padding: 0 clamp(20px, 5vw, 64px) clamp(10px, 2vh, 24px);
     font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
     color: var(--fg);
     display: flex;
     flex-direction: column;
 }
+.lead { padding-top: 8px; }
 .intro {
     font-size: clamp(24px, 6.85vw, 58px);
     line-height: 1.17;
@@ -86,4 +87,18 @@ nav {
 }
 @media (max-width: 374px) {
     .page { padding-inline: 14px; }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+    .lead {
+        box-sizing: border-box;
+        min-height: 100svh;
+        padding-bottom: 16px;
+    }
+    .intro {
+        font-size: clamp(24px, 9vw, 58px);
+        text-wrap: pretty;
+    }
+    .hyphenate { -webkit-hyphens: auto; hyphens: auto; }
+    nav { margin-top: 0; }
 }
