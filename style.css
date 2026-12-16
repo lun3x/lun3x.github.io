@@ -1,7 +1,7 @@
-body{margin:0;--bg:#1a2fd0;--fg:#ffffff;--ul:#ffd618;--nm:#ffd618;--hc:#ffd618;background:var(--bg)}
-body:has(#s-paper:checked){--bg:#fcfcfb;--fg:#0c0c0c;--ul:#4d7a00;--nm:#4d7a00;--hc:#4d7a00}
-body:has(#s-ink:checked){--bg:#0c0c0c;--fg:#f4f4f0;--ul:#c8ff3e;--nm:#c8ff3e;--hc:#c8ff3e}
-body:has(#s-butter:checked){--bg:#ffe45c;--fg:#0c0c0c;--ul:#1a2fd0;--nm:#1a2fd0;--hc:#1a2fd0}
+body{margin:0;--bg:#1a2fd0;--fg:#ffffff;--ul:#ffd618;--nm:#ffd618;--hc:#ffd618;--letter:var(--fg);background:var(--bg)}
+body:has(#s-paper:checked){--bg:#fcfcfb;--fg:#0c0c0c;--ul:#4d7a00;--nm:#4d7a00;--hc:#4d7a00;--badge:var(--ul);--letter:var(--bg)}
+body:has(#s-ink:checked){--bg:#0c0c0c;--fg:#f4f4f0;--ul:#c8ff3e;--nm:#c8ff3e;--hc:#c8ff3e;--letter:var(--ul)}
+body:has(#s-butter:checked){--bg:#ffe45c;--fg:#0c0c0c;--ul:#1a2fd0;--nm:#1a2fd0;--hc:#1a2fd0;--badge:var(--ul);--letter:var(--bg)}
 ::selection{background:var(--ul);color:var(--bg)}
 a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--ul);text-decoration-thickness:.06em;text-underline-offset:.14em}
 a:hover{color:var(--hc);text-decoration-thickness:.1em}
@@ -12,6 +12,30 @@ sup{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:max(min(16px,.72
 .note span:last-child{min-width:0;overflow-wrap:anywhere}
 .note:is(:hover,:focus-visible) span:last-child,body:has(#l1:is(:hover,:focus-visible)) #n1 span:last-child,body:has(#l2:is(:hover,:focus-visible)) #n2 span:last-child,body:has(#l3:is(:hover,:focus-visible)) #n3 span:last-child,body:has(#l4:is(:hover,:focus-visible)) #n4 span:last-child,body:has(#l5:is(:hover,:focus-visible)) #n5 span:last-child,body:has(#l6:is(:hover,:focus-visible)) #n6 span:last-child,body:has(#l7:is(:hover,:focus-visible)) #n7 span:last-child,body:has(#l8:is(:hover,:focus-visible)) #n8 span:last-child,body:has(#l9:is(:hover,:focus-visible)) #n9 span:last-child,body:has(#l10:is(:hover,:focus-visible)) #n10 span:last-child{color:var(--hc);text-decoration:underline;text-decoration-color:var(--ul);text-decoration-thickness:2px;text-underline-offset:4px}
 body:has(#n1:is(:hover,:focus-visible)) #l1,body:has(#n2:is(:hover,:focus-visible)) #l2,body:has(#n3:is(:hover,:focus-visible)) #l3,body:has(#n4:is(:hover,:focus-visible)) #l4,body:has(#n5:is(:hover,:focus-visible)) #l5,body:has(#n6:is(:hover,:focus-visible)) #l6,body:has(#n7:is(:hover,:focus-visible)) #l7,body:has(#n8:is(:hover,:focus-visible)) #l8,body:has(#n9:is(:hover,:focus-visible)) #l9,body:has(#n10:is(:hover,:focus-visible)) #l10{color:var(--hc);text-decoration-thickness:.1em}
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: clamp(10px, 1.5vw, 20px);
+}
+.photos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -8px;
+}
+.photos rect { stroke: var(--badge, var(--letter)); fill: var(--badge, none); }
+.photos path { fill: var(--letter); }
+@media (hover: hover) {
+    .photos:hover { opacity: .75; }
+}
+@media (max-width: 41rem) {
+    .photos { margin-left: -9px; }
+    .photos svg { width: 26px; height: 26px; }
+}
+
 .pick{border:0;padding:0;margin:0 -11px;min-width:0;display:flex}
 .pick legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sw{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
