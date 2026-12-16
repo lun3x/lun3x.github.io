@@ -7,8 +7,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Low Latency Software Development in C++ & Rust">
 	<link rel="stylesheet" href="style.css?v=e07fcad1fe7ca5f337194a139d23b75e">
-	<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-	<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+	<link id="favicon" rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 </head>
 
@@ -51,6 +50,22 @@
 <script>
 const page = document.querySelector('.page');
 const intro = document.querySelector('.intro');
+const favicon = document.getElementById('favicon');
+
+function updateFavicon() {
+    const selected = document.querySelector('.pick :checked')?.id ?? 's-cobalt';
+    const scheme = getComputedStyle(document.body);
+    const accent = scheme.getPropertyValue('--ul');
+    const background = selected === 's-paper' ? accent : scheme.getPropertyValue('--bg');
+    const letter = selected === 's-cobalt' || selected === 's-paper' ? '#ffffff' : accent;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+        <rect fill="${background}" width="16" height="16" rx="3"/>
+        <path fill="${letter}" d="M3 3H6V10H10V13H3Z M11 10H14V13H11Z"/>
+    </svg>`;
+    favicon.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+document.querySelector('.pick').addEventListener('change', updateFavicon);
+window.addEventListener('pageshow', updateFavicon);
 
 // Fit the actual line breaks, with a readable floor for short screens.
 function fitIntro() {
