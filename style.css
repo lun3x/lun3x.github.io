@@ -79,7 +79,7 @@ nav {
         padding: 0;
         align-items: center;
         gap: 10px;
-        min-height: clamp(27px, 4.2svh, 43px);
+        min-height: clamp(27px, calc(var(--portrait-height, 100svh) * .042), 43px);
     }
 }
 @media (max-width: 350px) {
@@ -90,9 +90,13 @@ nav {
 }
 
 @media (max-width: 760px) and (orientation: portrait) {
+    .page {
+        --portrait-height: 100svh;
+        padding-bottom: clamp(10px, calc(var(--portrait-height) * .02), 24px);
+    }
     .lead {
         box-sizing: border-box;
-        min-height: 100svh;
+        min-height: var(--portrait-height);
         padding-bottom: 16px;
     }
     .intro {

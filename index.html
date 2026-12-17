@@ -6,7 +6,7 @@
 	<title>Louis Wyborn</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Low Latency Software Development in C++ & Rust">
-	<link rel="stylesheet" href="style.css?v=b40b14fa379fb38e9775c4070d651a0f">
+	<link rel="stylesheet" href="style.css?v=d1d71a3463ddcaee71816462d1891b9d">
 	<link id="favicon" rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 </head>
@@ -72,11 +72,18 @@ document.querySelector('.pick').addEventListener('change', updateFavicon);
 window.addEventListener('pageshow', updateFavicon);
 
 // Fit the actual line breaks, with a readable floor for short screens.
+let portraitWidth;
 function fitIntro() {
+    // Mobile toolbars change the viewport height as you scroll. Keep the
+    // initial measurements until the width changes or we leave portrait.
+    if (portraitWidth === window.innerWidth && matchMedia('(orientation: portrait)').matches) return;
+
+    page.style.removeProperty('--portrait-height');
     intro.style.removeProperty('font-size');
-    // On small portrait screens, fit only the lead to the stable viewport
-    // so the text stays put when the browser toolbar hides on scroll.
     const leadHeight = parseFloat(getComputedStyle(lead).minHeight);
+    portraitWidth = leadHeight ? window.innerWidth : undefined;
+    if (leadHeight) page.style.setProperty('--portrait-height', leadHeight + 'px');
+
     const target = leadHeight ? lead : page;
     const height = leadHeight ? Math.round(leadHeight) : window.innerHeight - 1;
     if (target.offsetHeight <= height) return;
